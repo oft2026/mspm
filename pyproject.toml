@@ -1,0 +1,28 @@
+[project]
+name = "mspm"
+version = "1.0.0"
+description = "Unofficial PyTorch implementation of MSPM: Modularized and Scalable Multi-Agent RL for Portfolio Management"
+requires-python = ">=3.11,<4"
+license = "MIT"
+authors = [{name = "oft2026"}]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "gymnasium>=0.29.0",
+    "yfinance>=0.2.40",
+    "omegaconf>=2.3.0",
+    "matplotlib>=3.8.0",
+    "pyarrow>=14.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/oft2026/mspm"
+Repository = "https://github.com/oft2026/mspm"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mspm*"]

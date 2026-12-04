@@ -1,0 +1,81 @@
+device: "cpu"
+artifact_dir: "artifacts"
+
+data:
+  provider: "yfinance"          # "yfinance" (public data), "massive", or "local"
+  api_key_env: "MASSIVE_API_KEY"
+  cache_dir: "data/raw"
+  vol_lookback: 60
+  trend_lookback: 50
+  eam_train_start: "2009-01-01"
+  eam_train_end: "2014-12-31"
+  eam_val_start: "2015-01-01"
+  eam_val_end: "2015-12-31"
+  sam_train_start: "2016-01-01"
+  sam_train_end: "2018-12-31"
+  sam_val_start: "2019-01-01"
+  sam_val_end: "2019-12-31"
+  backtest_start: "2020-01-01"
+  backtest_end: "2020-12-31"
+
+eam:
+  window: 20
+  width: 32
+  num_blocks: 3
+  num_actions: 3
+  learning_rate: 0.0002
+  gamma: 0.98
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 18000
+  warmup_steps: 1500
+  total_steps: 25000
+  transfer_steps: 20000
+  update_every: 4
+  replay_buffer_size: 30000
+  batch_size: 64
+  target_update_freq: 500
+  val_interval_steps: 2500
+  episode_length: 252
+  commission: 0.0025
+  downside_penalty: 8.0
+  foundational_ticker: "AAPL"
+
+sam:
+  default_window: 50
+  episodes: 200
+  sub_episode_length: 252
+  full_sweep_every: 5
+  ppo_epochs: 6
+  mini_batch_size: 64
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coeff: 0.0002
+  value_loss_coeff: 0.5
+  max_grad_norm: 0.5
+  log_std_init: -1.6
+  log_std_min: -3.0
+  log_std_max: -1.0
+  val_interval: 10
+  commission: 0.0025
+  risk_window: 20
+  risk_downside_coeff: 0.35
+  use_anchor: true
+  anchor_max: 0.976
+  rebalance_threshold: 0.035
+  signal_innov_scale: 1.65
+  ensemble_seeds: [42, 43, 44]
+
+portfolios:
+  portfolio_a:
+    tickers: ["AAPL", "AMD", "GOOGL"]
+    window: 40
+  portfolio_b:
+    tickers: ["GOOGL", "NVDA", "TSLA"]
+    window: 80
+
+initial_capital: 10000.0
+seed: 42
